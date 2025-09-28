@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# IDE (Eclipse/VSCode/IntelliJ)
+.settings/
+.classpath
+.project
+.recommenders/
+.externalToolBuilders/
+.sts4-cache/
+.springBeans
+*.launch
+.vscode/
+.idea/
+*.iml
+
+# Build & Generated
+/bin/
+(build)/
+build/
+out/
+.apt_generated/
+.apt_generated_test/
+# Dynamic Web Project: 컴파일 산출물
+/WebContent/WEB-INF/classes/
+
+# App/Server temps & logs
+Servers/
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Artifacts
+*.war
+*.ear
+
+# Local env/secrets (사용 중일 때만 매칭됨)
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.crt
+*.key
