@@ -17,38 +17,33 @@ public class NoticeEditHandler implements CommandHandler{
 	@Override
 	public String process(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
+		HttpSession session = request.getSession();
+		EmpDTO empDto = (EmpDTO) session.getAttribute("emp");
+		
+		if (empDto == null) return "404";	// 관리자만 접근 가능 (화면 진입·저장 공통)
+		
 		if (request.getMethod().equals("GET")) {
 			
-			HttpSession session = request.getSession();
-			EmpDTO empDto = (EmpDTO) session.getAttribute("emp");
+			int notice_code = Integer.parseInt(request.getParameter("notice_code"));
+			NoticeEditContService noticeEditContService = NoticeEditContService.getInstance();
 			
-			if (empDto != null) {	// 관리자가 접근하는지 확인
-				int notice_code = Integer.parseInt(request.getParameter("notice_code"));
-				NoticeEditContService noticeEditContService = NoticeEditContService.getInstance();
+			try {
+				NoticeDTO dto = noticeEditContService.selectOne(notice_code);					
+				request.setAttribute("dto", dto);
 				
-				try {
-					NoticeDTO dto = noticeEditContService.selectOne(notice_code);					
-					request.setAttribute("dto", dto);
-					
-					return "notice/newsEdit";
-					
-				} catch (RuntimeException e) {
-					response.setContentType("text/html; charset=UTF-8");
-					PrintWriter writer = response.getWriter();
-					writer.println("<script>alert('에러가 발생하였습니다. 같은 현상이 반복되면 관리자에게 문의바랍니다.'); history.back();</script>");
-					writer.close();
-				}
+				return "notice/newsEdit";
 				
-			} else {
-				
-				return "404";
-				
+			} catch (RuntimeException e) {
+				response.setContentType("text/html; charset=UTF-8");
+				PrintWriter writer = response.getWriter();
+				writer.println("<script>alert('에러가 발생하였습니다. 같은 현상이 반복되면 관리자에게 문의바랍니다.'); history.back();</script>");
+				writer.close();
 			}
 			
 		} else if(request.getMethod().equals("POST")) {
 			
 			int notice_code = Integer.parseInt(request.getParameter("notice_code"));
-			String emp_id = request.getParameter("emp_id");
+			String emp_id = empDto.getEmp_id();	// 수정자는 세션의 관리자 아이디로 지정
 			String title = request.getParameter("title");
 			String content = request.getParameter("content");
 			

@@ -15,20 +15,21 @@ public class NoticeWriteHandler implements CommandHandler {
 	@Override
 	public String process(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
+		HttpSession session = request.getSession();
+		EmpDTO empDto = (EmpDTO) session.getAttribute("emp");
+		
+		if (empDto == null) return "404";	// 관리자만 접근 가능 (화면 진입·저장 공통)
+		
 		if (request.getMethod().equals("GET")) {
 			
-			HttpSession session = request.getSession();
-			EmpDTO dto = (EmpDTO) session.getAttribute("emp"); 
-			
-			if (dto != null)	return "notice/newsWrite";	// 관리자일 경우
-			else				return "404";
+			return "notice/newsWrite";
 			
 		} else if (request.getMethod().equals("POST")) {
 			
 			String title = request.getParameter("title");
 			String content = request.getParameter("content");
 			String type = request.getParameter("type");
-			String emp_id = request.getParameter("emp_id");
+			String emp_id = empDto.getEmp_id();	// 작성자는 세션의 관리자 아이디로 지정
 
 			NoticeDTO dto = new NoticeDTO();
 			dto.setTitle(title);
