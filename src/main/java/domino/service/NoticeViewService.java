@@ -20,9 +20,9 @@ public class NoticeViewService {
 		return instance;
 	}
 	
-	public Connection con = null;
-	
 	public List<NoticeDTO> select(String type, int notice_code){
+		
+		Connection con = null;
 		
 		try {
 			con = ConnectionProvider.getConnection();
@@ -45,6 +45,8 @@ public class NoticeViewService {
 	}
 	
 	public List<NoticeDTO> select(String type, int notice_code, String searchCondition, String searchWord){
+		
+		Connection con = null;
 		
 		try {
 			con = ConnectionProvider.getConnection();

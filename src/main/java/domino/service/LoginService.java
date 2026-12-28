@@ -21,11 +21,11 @@ public class LoginService {
 		return instance;
 	}
 	
-	public Connection con = null;
-	
 	// 회원 로그인
 	public MemberDTO loginM(String member_id, String pw) {
 				
+		Connection con = null;
+		
 		try {
 			con = ConnectionProvider.getConnection();
 			MemberDAO dao = MemberDAO.getInstance();
@@ -49,6 +49,8 @@ public class LoginService {
 
 	// 관리자 로그인
 	public EmpDTO loginE(String emp_id, String pw) {
+		
+		Connection con = null;
 		
 		try {
 			con = ConnectionProvider.getConnection();

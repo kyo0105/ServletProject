@@ -19,14 +19,14 @@ public class NoticePagingService {
 		return instance;
 	}
 	
-	public Connection con = null;
-	
 	public PageBlock paging(String type, int currentPage, int numberPerPage) {
 		
 		PageBlock pageBlock = null;
 		
 		int numberOfPageBlock = 10;
 		int totalRecords , totalPages = 0;
+		Connection con = null;
+		
 		try {
 			con = ConnectionProvider.getConnection();
 			NoticeDAO dao = NoticeDAO.getInstance();
@@ -66,6 +66,8 @@ public class NoticePagingService {
 		
 		int numberOfPageBlock = 10;
 		int totalRecords , totalPages = 0;
+		Connection con = null;
+		
 		try {
 			con = ConnectionProvider.getConnection();
 			NoticeDAO dao = NoticeDAO.getInstance();
