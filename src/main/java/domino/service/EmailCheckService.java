@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import javax.naming.NamingException;
 
 import com.util.ConnectionProvider;
+import com.util.JdbcUtil;
 
 import domino.dao.MemberDAO;
 import net.sf.json.JSONObject;
@@ -38,6 +39,8 @@ public class EmailCheckService {
 			
 			} catch (NamingException | SQLException e) {
 				throw new RuntimeException(e);
+			} finally {
+				JdbcUtil.close(con);	// 사용한 Connection을 커넥션 풀에 반환
 			}
 			
 			return data;
