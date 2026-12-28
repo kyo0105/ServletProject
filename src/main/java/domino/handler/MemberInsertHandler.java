@@ -56,6 +56,7 @@ public class MemberInsertHandler implements CommandHandler{
 			PrintWriter writer = response.getWriter();
 			writer.println("<script>alert('에러가 발생하였습니다. 같은 현상이 반복되면 관리자에게 문의바랍니다.'); history.back();</script>");
 			writer.close();
+			return null;	// 이미 응답을 보냈으므로 JSP로 forward 하지 않음
 		}
 
 		return "member/regStep2Proc";
