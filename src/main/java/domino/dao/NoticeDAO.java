@@ -199,7 +199,7 @@ public class NoticeDAO implements INotice{
 			sql += " and regexp_like(content, ?, 'i') ";
 			break;
 		case "all":
-			sql += " and regexp_like(title, ?, 'i') or regexp_like(content, ?, 'i') ";
+			sql += " and (regexp_like(title, ?, 'i') or regexp_like(content, ?, 'i')) ";
 			break;
 		}
 		
